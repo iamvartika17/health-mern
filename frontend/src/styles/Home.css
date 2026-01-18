@@ -1,0 +1,49 @@
+
+.yelp-home {
+  height: 100vh;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+
+  background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    url("https://images.unsplash.com/photo-1487730116645-74489c95b41b?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=900&q=80&w=1600");
+  background-size: cover;
+  background-position: center;
+
+  text-shadow: 0 0.05rem 0.1rem rgba(0, 0, 0, 0.5);
+  box-shadow: inset 0 0 5rem rgba(0, 0, 0, 0.5);
+}
+
+
+.yelp-home .cover-container {
+  max-width: 60vw;
+}
+
+
+.yelp-home .yelp-nav-link,
+header.bg-dark .yelp-nav-link {
+  padding: 0.25rem 0;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.5) !important;
+  margin-left: 1rem;
+  border-bottom: 0.25rem solid transparent;
+  text-decoration: none;
+}
+
+.yelp-home .yelp-nav-link:hover,
+header.bg-dark .yelp-nav-link:hover {
+  color: rgba(255, 255, 255, 0.8) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.6);
+}
+
+.yelp-home .yelp-nav-link.active,
+header.bg-dark .yelp-nav-link.active {
+  color: white !important;
+  border-bottom-color: white;
+}
+
+.yelp-home .yelp-btn-secondary,
+.yelp-home .yelp-btn-secondary:hover {
+  color: #333 !important;
+  text-shadow: none;
+}
