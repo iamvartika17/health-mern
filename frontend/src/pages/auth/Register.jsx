@@ -3,11 +3,12 @@ import { useNavigate, Link } from "react-router-dom";
 import api from "../../api";
 import { useAuth } from "../../context/AuthContext";
 
-export default function Login() {
+export default function Register() {
   const navigate = useNavigate();
   const { fetchMe } = useAuth();
 
   const [form, setForm] = useState({
+    username: "",
     email: "",
     password: "",
   });
@@ -27,13 +28,14 @@ export default function Login() {
     try {
       setLoading(true);
 
-      await api.post("/auth/login", form);
+      await api.post("/auth/register", form);
+
       await fetchMe();
 
-      alert("Logged in successfully!");
+      alert("Registered successfully!");
       navigate("/camps");
     } catch (err) {
-      alert(err.response?.data?.message || "Login failed");
+      alert(err.response?.data?.message || "Registration failed");
     } finally {
       setLoading(false);
     }
@@ -45,9 +47,22 @@ export default function Login() {
         <div className="col-md-6 col-lg-5">
           <div className="card shadow border-0">
             <div className="card-body p-4">
-              <h2 className="text-center mb-4">Login</h2>
+              <h2 className="text-center mb-4">Create Account</h2>
 
               <form onSubmit={handleSubmit}>
+                <div className="mb-3">
+                  <label className="form-label">Username</label>
+                  <input
+                    type="text"
+                    name="username"
+                    className="form-control"
+                    placeholder="Enter username"
+                    value={form.username}
+                    onChange={handleChange}
+                    required
+                  />
+                </div>
+
                 <div className="mb-3">
                   <label className="form-label">Email</label>
                   <input
@@ -79,14 +94,14 @@ export default function Login() {
                   className="btn btn-dark w-100"
                   disabled={loading}
                 >
-                  {loading ? "Logging in..." : "Login"}
+                  {loading ? "Registering..." : "Register"}
                 </button>
               </form>
 
               <div className="text-center mt-3">
                 <small>
-                  Don't have an account?{" "}
-                  <Link to="/register">Register here</Link>
+                  Already have an account?{" "}
+                  <Link to="/login">Login here</Link>
                 </small>
               </div>
             </div>
